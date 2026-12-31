@@ -23,14 +23,17 @@ For regular use, quit the development build and copy the resulting app to Applic
 
 ## Make it yours
 
+Choose a swatch below **Texture** or open **Material** from the sun in the menu bar. **Cotton** has soft fibres, **Linen** a woven pattern, **Classic** the original fine grain, **Book** a coarser pulp and **Watercolor** an embossed surface. The swatches magnify the actual patterns so you can compare them.
+
 Start with **Reading** for warm grayscale or **Work** to keep color. The first preset you try saves your previous configuration. Choose **Presets → Restore my settings** to return to it.
 
 | Control | Effect |
 | --- | --- |
-| Paper, Sunset, Amber, Ember, Red | Pick a tone. Adjust warmth for each tone in Settings. Red starts at 79%. |
+| Paper, Sunset, Amber, Ember, Red | Pick a tone. Tinta remembers its warmth separately. |
 | Brightness | Dim the image in software while leaving the hardware backlight alone. |
+| Warmth | Adjust the selected tone on the main screen. Red starts at 79%. |
 | Matte | Reduce peak whites and soften shadows. |
-| Texture | Blend in a static cotton grain. Set it to zero for a smooth image. |
+| Texture | Adjust the strength of the selected material. Zero removes the grain. Picking a swatch at zero sets it to 50%. |
 | Schedule | Set separate times and tones for day, evening, and night. Picking a tone manually pauses the schedule. |
 
 Closing the window keeps the filter running. Use the sun in the menu bar to reopen the window or quit. Quitting restores the saved display curves. Settings offers English, Spanish, or the system language.
@@ -43,6 +46,6 @@ Tinta uses Core Graphics display tables and a transparent, click-through Core An
 
 ## Development
 
-Run `./test-mac.sh` for schedule, preset, palette, display-curve, and localization checks. Add `--benchmark` to compare CPU time for drawing texture frames and updating layer properties. This benchmark excludes final GPU composition.
+Run `./test-mac.sh` to check schedules, presets, saved settings, texture layers, display curves and translations. Add `--benchmark` to compare CPU time for drawing texture frames and updating layer properties. This benchmark excludes final GPU composition.
 
 The five reference tints were sampled from the [Phos web demo](https://phosapp.co/). Tinta is an independent implementation. The lake illustration was generated for this project with OpenAI image generation.

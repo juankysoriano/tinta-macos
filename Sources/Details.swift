@@ -27,19 +27,12 @@ struct Details: View {
       }.scrollBounceBehavior(.basedOnSize)
     }
     .padding(24)
-    .frame(width: 410, height: 445)
+    .frame(width: 410, height: panel == .options ? 345 : 445)
     .font(.system(size: 16)).toggleStyle(.switch).background(Palette.paper).foregroundStyle(
       Palette.ink
     ).tint(Palette.ink)
   }
   @ViewBuilder var options: some View {
-    let tone = studio.tone
-    Text("Intensidad de \(studio.translated(tone.rawValue))").font(.headline)
-    Meter(
-      symbol: "thermometer.medium", title: "Calidez",
-      value: Binding(
-        get: { studio.settings.intensity(tone) }, set: { studio.settings.warm[tone.rawValue] = $0 })
-    )
     Picker(
       "Idioma",
       selection: Binding(

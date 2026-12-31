@@ -3,17 +3,35 @@ import Foundation
 
 enum Fiber {
   static let size = 512
-  static let image = make()
-  // A repeatable tile. Every scale wraps on the same boundary.
-  private static func make() -> CGImage {
+  // Immutable, lazily built tiles shared by the picker and every screen.
+  static let image = make(.cotton)
+  private static let linen = make(.linen)
+  private static let classic = make(.classic)
+  private static let book = make(.book)
+  private static let watercolor = make(.watercolor)
+
+  static func image(for material: PaperMaterial) -> CGImage {
+    switch material {
+    case .cotton: image
+    case .linen: linen
+    case .classic: classic
+    case .book: book
+    case .watercolor: watercolor
+    }
+  }
+
+  private static func make(_ material: PaperMaterial) -> CGImage {
     var seed: UInt64 = 5_126_534
     func random() -> Double {
       seed = seed &* 6_364_136_223_846_793_005 &+ 1_442_695_040_888_963_407
       return Double(seed >> 40) / 16_777_216 - 0.5
     }
     let noise = (0..<size * size).map { _ in random() }
-    func sample(_ x: Int, _ y: Int) -> Double { noise[(y & (size - 1)) * size + (x & (size - 1))] }
+    func index(_ x: Int, _ y: Int) -> Int { (y & (size - 1)) * size + (x & (size - 1)) }
+    func sample(_ x: Int, _ y: Int) -> Double { noise[index(x, y)] }
+    // Interpolate on periodic grids so every edge joins its neighbour.
     func field(_ x: Int, _ y: Int, _ sx: Int, _ sy: Int) -> Double {
+      let x = x & (size - 1), y = y & (size - 1)
       let a = x / sx
       let b = y / sy
       let fx = Double(x % sx) / Double(sx)
@@ -23,6 +41,24 @@ enum Fiber {
       return (sample(a, b) * (1 - fx) + sample(c, b) * fx) * (1 - fy)
         + (sample(a, d) * (1 - fx) + sample(c, d) * fx) * fy
     }
+
+    // Two scales of the earlier demo grain. Dyadic grid sizes keep the join seamless.
+    func paper(_ x: Int, _ y: Int, scale: Int) -> Double {
+      let speck = field(x, y, scale, scale)
+      let pulp = field(x, y, 2 * scale, 2 * scale)
+      let mass = field(x, y, 8 * scale, 8 * scale)
+      let strand = field(x, y, 16 * scale, 2 * scale)
+      let wisps = field(y, x, 32 * scale, 2 * scale) * 0.085 + field(x, y, 32 * scale, scale) * 0.08
+      let fleck = field(x - scale, y, scale, scale) + field(x + scale, y, scale, scale)
+      let base = speck * 0.42 + pulp * 0.54 + strand * 0.20 + mass * 0.19
+      return min(0.46, max(-0.54, base + wisps + fleck * 0.12))
+    }
+
+    func surface(_ x: Int, _ y: Int) -> Double {
+      field(x, y, 4, 4) + field(x + 27, y + 71, 8, 8) * 0.84 + field(x, y, 16, 16) * 0.52
+    }
+    let step = 2 * Double.pi / Double(size)
+    let center = material == .classic ? 0.50 : 0.54
     var result = [UInt8]()
     result.reserveCapacity(size * size)
     for y in 0..<size {
@@ -31,11 +67,34 @@ enum Fiber {
         let pulp = field(x, y, 2, 2)
         let mass = field(x, y, 8, 8)
         let fiber = field(x, y, 16, 2)
-        // Soft cotton. Correlated neighbours replace harsh digital white noise.
-        let wisps = field(y, x, 32, 2) * 0.085 + field(x, y, 32, 1) * 0.08
-        let base = speck * 0.42 + pulp * 0.54 + fiber * 0.20 + mass * 0.19
-        let fleck = sample(x - 1, y) * 0.12 + sample(x + 1, y) * 0.12
-        let v = 0.54 + base + wisps + fleck
+        let relief: Double
+        switch material {
+        case .cotton:
+          // Short fibres with soft, diffuse highlights.
+          let fluff = 0.47 * field(x + 13, y + 23, 4, 4) + 0.24 * mass
+          let nap = 0.22 * field(y + 51, x, 8, 2) + 0.19 * fiber
+          let near = sample(x - 1, y) + sample(x + 1, y) + sample(x, y - 1) + sample(x, y + 1)
+          relief = fluff + nap + 0.45 * pulp + 0.21 * speck + 0.09 * near
+        case .linen:
+          // Alternate the over/under threads and vary the spacing along the weave.
+          let warp = Double(x) * step * 44 + 1.8 * field(x, y, 8, 32)
+          let weft = Double(y) * step * 48 + 1.7 * field(y, x, 8, 32)
+          let thread = 0.14 * cos(2 * warp) + 0.13 * cos(2 * weft)
+          let crossing = 0.17 * cos(warp) * cos(weft)
+          relief = thread + crossing + 0.27 * speck + 0.28 * pulp + 0.19 * fiber
+        case .classic:
+          // Original Tinta grain and cross fibres.
+          let grain = speck * 0.63 + pulp * 0.58
+          let strands = fiber * 0.26 + field(y, x, 8, 2) * 0.12 + mass * 0.24
+          relief = grain + strands
+        case .book:
+          relief = 1.09 * paper(x, y, scale: 2) + 0.32 * paper(x, y, scale: 1)
+        case .watercolor:
+          // Low-angle light catches the raised edges of cold-pressed paper.
+          let slope = surface(x - 1, y - 1) - surface(x + 1, y + 1)
+          relief = 0.67 * slope + 0.25 * speck + 0.26 * pulp + 0.12 * mass
+        }
+        let v = center + relief
         result.append(UInt8(min(1, max(0, v)) * 255))
       }
     }

@@ -45,6 +45,25 @@ struct Schedule: Codable, Equatable {
   }
 }
 
+enum PaperMaterial: String, Codable, CaseIterable, Identifiable {
+  case cotton = "Algodón"
+  case linen = "Lino"
+  case classic = "Clásico"
+  case book = "Libro"
+  case watercolor = "Acuarela"
+  var id: String { rawValue }
+
+  // Preserve other display settings when opening a profile from an earlier build.
+  init(from decoder: Decoder) throws {
+    let name = try decoder.singleValueContainer().decode(String.self)
+    switch name {
+    case "Verjurado": self = .classic
+    case "Washi": self = .book
+    default: self = PaperMaterial(rawValue: name) ?? .cotton
+    }
+  }
+}
+
 struct Settings: Codable, Equatable {
   var language: String?
   var selection: Preset?
@@ -65,6 +84,17 @@ struct Settings: Codable, Equatable {
   var grain = 0.38
   var strength = 1.0
   var warm: [String: Double] = [:]
+
+  // Existing display and personal settings have no material key.
+  private var material: PaperMaterial?
+  var paperMaterial: PaperMaterial { material ?? .cotton }
+
+  mutating func chooseMaterial(_ choice: PaperMaterial) {
+    material = choice
+    if grain == 0 { grain = 0.5 }
+    system = true
+  }
+
   var brightness: Double {
     get { 1 - dim }
     set { dim = 1 - newValue }

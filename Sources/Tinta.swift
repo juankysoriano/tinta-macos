@@ -45,6 +45,19 @@ struct StatusMenu: View {
         }
       }
     }
+    Menu("Material") {
+      ForEach(PaperMaterial.allCases) { material in
+        Button {
+          studio.settings.chooseMaterial(material)
+        } label: {
+          if studio.settings.paperMaterial == material && studio.settings.grain > 0 {
+            Label(LocalizedStringKey(material.rawValue), systemImage: "checkmark")
+          } else {
+            Text(LocalizedStringKey(material.rawValue))
+          }
+        }
+      }
+    }
     Divider()
     Toggle(
       "Horario automático",
@@ -143,6 +156,48 @@ struct Tones: View {
     }.animation(reduce ? nil : .spring(duration: 0.28), value: studio.tone)
   }
 }
+struct MaterialPicker: View {
+  @EnvironmentObject var studio: Studio
+
+  var body: some View {
+    HStack(spacing: 8) {
+      ForEach(PaperMaterial.allCases) { material in
+        let selected = studio.settings.grain > 0 && studio.settings.paperMaterial == material
+        Button {
+          studio.settings.chooseMaterial(material)
+        } label: {
+          VStack(spacing: 6) {
+            // A magnified crop of the actual tile, even when the slider is at zero.
+            RoundedRectangle(cornerRadius: 6, style: .continuous)
+              .fill(Palette.paper)
+              .overlay {
+                Image(decorative: Fiber.image(for: material), scale: 1.35)
+                  .interpolation(.medium).opacity(0.39).blendMode(.multiply)
+              }
+              .compositingGroup()
+              .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
+              .overlay {
+                RoundedRectangle(cornerRadius: 6, style: .continuous)
+                  .strokeBorder(Palette.rule, lineWidth: 0.6)
+                if selected {
+                  RoundedRectangle(cornerRadius: 9, style: .continuous)
+                    .stroke(Palette.ink, lineWidth: 1.6).padding(-3)
+                }
+              }
+              .frame(height: 32).padding(3)
+            Text(LocalizedStringKey(material.rawValue))
+              .font(.system(size: 12, weight: selected ? .semibold : .regular))
+              .lineLimit(1).minimumScaleFactor(0.86)
+          }.frame(maxWidth: .infinity).contentShape(Rectangle())
+        }.buttonStyle(.plain)
+          .accessibilityAddTraits(selected ? .isSelected : [])
+      }
+    }
+    .accessibilityElement(children: .contain)
+    .accessibilityLabel("Material")
+  }
+}
+
 struct Meter: View {
   var symbol: String
   var title: String
@@ -175,7 +230,7 @@ struct Dashboard: View {
           }
           .padding(.leading, 25).padding(.trailing, 18)
           .padding(.top, 13)
-          Artwork().frame(height: max(128, min(190, g.size.height * 0.245)))
+          Artwork().frame(height: max(105, min(144, g.size.height * 0.20)))
             .mask(
               LinearGradient(
                 stops: [
@@ -196,14 +251,22 @@ struct Dashboard: View {
             Toggle("Modo papel", isOn: $studio.settings.system).labelsHidden().toggleStyle(.switch)
               .controlSize(.large)
           }.padding(.horizontal, 26).padding(.top, 6)
-          Tones().padding(.horizontal, 13).padding(.vertical, 20)
-          VStack(spacing: 6) {
-            Divider().padding(.bottom, 6)
+          Tones().padding(.horizontal, 13).padding(.vertical, 14)
+          VStack(spacing: 4) {
+            Divider().padding(.bottom, 4)
             Meter(
               symbol: "sun.max", title: "Brillo", value: $studio.settings.brightness, minimum: 0.22)
+            let tone = studio.tone
+            Meter(
+              symbol: "thermometer.medium", title: "Calidez",
+              value: Binding(
+                get: { studio.settings.intensity(tone) },
+                set: { studio.settings.warm[tone.rawValue] = $0 })
+            )
             Meter(symbol: "circle.lefthalf.filled", title: "Mate", value: $studio.settings.matte)
             Meter(symbol: "circle.grid.3x3", title: "Textura", value: $studio.settings.grain)
-            Divider().padding(.vertical, 7)
+            MaterialPicker().padding(.top, 4).padding(.bottom, 3)
+            Divider().padding(.vertical, 4)
             Button {
               studio.panel = .schedule
             } label: {
@@ -218,7 +281,7 @@ struct Dashboard: View {
                   .foregroundStyle(Palette.muted)
               }.frame(minHeight: 37).contentShape(Rectangle())
             }.buttonStyle(.plain)
-            Divider().padding(.vertical, 7)
+            Divider().padding(.vertical, 4)
             HStack(spacing: 12) {
               Image(systemName: "camera.filters").font(.system(size: 17))
               Text("Escala de grises").font(.system(size: 16))

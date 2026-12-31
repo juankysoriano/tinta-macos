@@ -22,11 +22,16 @@
 "Brillo" = "Brightness";
 "Mate" = "Matte";
 "Textura" = "Texture";
+"Material" = "Material";
+"Algodón" = "Cotton";
+"Lino" = "Linen";
+"Clásico" = "Classic";
+"Libro" = "Book";
+"Acuarela" = "Watercolor";
 "Horario" = "Schedule";
 "Escala de grises" = "Grayscale";
 "Cerrar" = "Close";
 "Aceptar" = "OK";
-"Intensidad de %@" = "%@ intensity";
 "Calidez" = "Warmth";
 "Idioma" = "Language";
 "Sistema" = "System";

@@ -22,11 +22,16 @@
 "Brillo" = "Brillo";
 "Mate" = "Mate";
 "Textura" = "Textura";
+"Material" = "Material";
+"Algodón" = "Algodón";
+"Lino" = "Lino";
+"Clásico" = "Clásico";
+"Libro" = "Libro";
+"Acuarela" = "Acuarela";
 "Horario" = "Horario";
 "Escala de grises" = "Escala de grises";
 "Cerrar" = "Cerrar";
 "Aceptar" = "Aceptar";
-"Intensidad de %@" = "Intensidad de %@";
 "Calidez" = "Calidez";
 "Idioma" = "Idioma";
 "Sistema" = "Sistema";

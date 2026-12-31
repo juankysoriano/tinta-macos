@@ -23,14 +23,17 @@ Para usar Tinta a diario, cierra la copia de desarrollo y arrastra la app compil
 
 ## Ajustar la pantalla
 
+Elige una muestra debajo de **Textura** o abre **Material** desde el sol de la barra de menús. **Algodón** tiene fibras suaves, **Lino** una trama tejida, **Clásico** el grano fino original, **Libro** una pulpa más gruesa y **Acuarela** un relieve irregular. Las muestras amplían las tramas reales para que puedas compararlas.
+
 Prueba **Lectura** para leer en escala de grises cálida o **Trabajo** para conservar el color. La primera vez que eliges un perfil se guarda tu configuración anterior. Para recuperarla, elige **Perfiles → Volver a mis ajustes**.
 
 | Control | Efecto |
 | --- | --- |
-| Papel, Ocaso, Ámbar, Brasa y Rojo | Elige un tono. En Ajustes puedes graduar la calidez de cada uno. Rojo empieza al 79 %. |
+| Papel, Ocaso, Ámbar, Brasa y Rojo | Elige un tono. Tinta recuerda la calidez de cada uno por separado. |
 | Brillo | Atenúa la imagen por software y conserva el brillo físico del monitor. |
+| Calidez | Gradúa el tono seleccionado desde la pantalla principal. Rojo empieza al 79 %. |
 | Mate | Reduce los blancos más intensos y suaviza las sombras. |
-| Textura | Añade un grano de algodón estático. Ponlo a cero para una imagen lisa. |
+| Textura | Ajusta la intensidad del material. A cero desaparece el grano. Si eliges una muestra cuando está a cero, sube al 50 %. |
 | Horario | Define horas y tonos para el día, la tarde y la noche. Elegir un tono manualmente pausa el horario. |
 
 Al cerrar la ventana el filtro sigue activo. El sol de la barra de menús permite volver a abrirla o salir. Al salir se restauran las curvas de color guardadas. En Ajustes puedes elegir inglés, español o el idioma del sistema.
@@ -43,6 +46,6 @@ La app usa las tablas de color de Core Graphics y una capa transparente de Core 
 
 ## Desarrollo
 
-Ejecuta `./test-mac.sh` para comprobar los horarios, perfiles, tonos, curvas e idiomas. Añade `--benchmark` para comparar el tiempo de CPU que lleva dibujar la textura y actualizar las propiedades de la capa. La prueba excluye la composición final de la GPU.
+Ejecuta `./test-mac.sh` para comprobar los horarios, perfiles, ajustes guardados, texturas, curvas de color y traducciones. Añade `--benchmark` para comparar el tiempo de CPU que lleva dibujar la textura y actualizar las propiedades de la capa. La prueba excluye la composición final de la GPU.
 
 Los cinco tonos de referencia proceden de la [demo web de Phos](https://phosapp.co/). Tinta es una implementación independiente. La ilustración del lago se generó para este proyecto con la herramienta de imágenes de OpenAI.

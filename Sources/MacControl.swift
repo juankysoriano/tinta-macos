@@ -73,7 +73,8 @@ private final class Veil: NSPanel {
         red: v.0 * factor, green: v.1 * factor, blue: v.2 * factor,
         alpha: 0.35 + settings.dim * 0.5
       ).cgColor : nil
-    texture.update(scale: 1 / backingScaleFactor, texture: settings.textureOpacity)
+    texture.update(
+      scale: 1 / backingScaleFactor, texture: settings.textureOpacity, material: settings.paperMaterial)
     CATransaction.commit()
     if fallback || settings.grain > 0 {
       if !isVisible { orderFrontRegardless() }
@@ -88,6 +89,7 @@ private struct DisplayState: Equatable {
   let gray: Bool
   let dim: Double
   let grain: Double
+  let material: PaperMaterial
   let matte: Double
   let frames: [NSRect]
 }
@@ -274,13 +276,15 @@ private struct DisplayState: Equatable {
     }
     let current = DisplayState(
       tone: studio.tone, strength: s.intensity(studio.tone), gray: s.gray, dim: s.dim,
-      grain: s.grain, matte: s.matte, frames: NSScreen.screens.map(\.frame))
+      grain: s.grain, material: s.paperMaterial, matte: s.matte,
+      frames: NSScreen.screens.map(\.frame))
     guard current != state || force else { return }
     lastApply = CACurrentMediaTime()
     let colorChanged =
       force || state?.tone != current.tone || state?.strength != current.strength
       || state?.matte != current.matte || state?.dim != current.dim || state?.gray != current.gray
-    let textureChanged = force || state?.grain != current.grain
+    let textureChanged =
+      force || state?.grain != current.grain || state?.material != current.material
     if state?.gray != s.gray {
       studio.feedback = nil
       adjustGrayscale(studio, s.gray)

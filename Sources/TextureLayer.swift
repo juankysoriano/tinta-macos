@@ -9,6 +9,7 @@ final class TextureLayer {
   private let columns = CAReplicatorLayer()
   private let tile = CALayer()
   private var side: CGFloat = 0
+  private var loadedMaterial: PaperMaterial?
   init(bounds: CGRect) {
     root.bounds = bounds
     root.masksToBounds = true
@@ -20,7 +21,7 @@ final class TextureLayer {
     tile.isOpaque = true
     tile.magnificationFilter = .linear
   }
-  func update(scale: Double, texture: Double) {
+  func update(scale: Double, texture: Double, material: PaperMaterial = .cotton) {
     CATransaction.begin()
     CATransaction.setDisableActions(true)
     defer { CATransaction.commit() }
@@ -33,8 +34,9 @@ final class TextureLayer {
       columns.instanceTransform = CATransform3DMakeTranslation(side, 0, 0)
       rows.instanceTransform = CATransform3DMakeTranslation(0, side, 0)
     }
-    if tile.contents == nil && texture > 0 {
-      tile.contents = Fiber.image
+    if texture > 0 && loadedMaterial != material {
+      tile.contents = Fiber.image(for: material)
+      loadedMaterial = material
     }
     tile.opacity = Float(texture)
   }
