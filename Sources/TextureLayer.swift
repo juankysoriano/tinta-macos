@@ -26,7 +26,7 @@ final class TextureLayer {
     CATransaction.begin()
     CATransaction.setDisableActions(true)
     defer { CATransaction.commit() }
-    let width = max(1, CGFloat(Fiber.size) * scale).rounded()
+    let width = max(1, CGFloat(Fiber.size(for: material)) * scale).rounded()
     if width != side {
       side = width
       tile.frame = CGRect(x: 0, y: 0, width: side, height: side)

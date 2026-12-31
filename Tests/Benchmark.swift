@@ -13,7 +13,7 @@ import AppKit
     func draw(_ texture: Double) {
       ctx.clear(area)
       ctx.setAlpha(texture * 0.195)
-      ctx.draw(image, in: CGRect(x: 0, y: 0, width: 512, height: 512), byTiling: true)
+      ctx.draw(image, in: CGRect(x: 0, y: 0, width: image.width, height: image.height), byTiling: true)
       ctx.flush()
     }
     draw(1)

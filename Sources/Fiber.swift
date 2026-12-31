@@ -2,7 +2,14 @@ import CoreGraphics
 import Foundation
 
 enum Fiber {
-  static let size = 512
+  // One texel per physical display pixel, including Retina displays.
+  static func size(for material: PaperMaterial) -> Int {
+    switch material {
+    case .cotton, .book: 1024
+    default: 512
+    }
+  }
+
   // Immutable, lazily built tiles shared by the picker and every screen.
   static let image = make(.cotton)
   private static let linen = make(.linen)
@@ -33,6 +40,7 @@ enum Fiber {
 
   // Diffuse isolated flecks without losing the larger fibres. The filter wraps at the seams.
   private static func soften(_ image: CGImage, diffusion: Double, compression: Double) -> CGImage {
+    let size = image.width
     let source = [UInt8](image.dataProvider!.data! as Data)
     func value(_ x: Int, _ y: Int) -> Int {
       Int(source[(y & (size - 1)) * size + (x & (size - 1))])
@@ -52,10 +60,11 @@ enum Fiber {
         result.append(UInt8(clamping: Int(soft.rounded())))
       }
     }
-    return tile(result)
+    return tile(result, size: size)
   }
 
   private static func make(_ material: PaperMaterial) -> CGImage {
+    let size = size(for: material)
     var seed: UInt64 = 5_126_534
     func random() -> Double {
       seed = seed &* 6_364_136_223_846_793_005 &+ 1_442_695_040_888_963_407
@@ -71,8 +80,8 @@ enum Fiber {
       let b = y / sy
       let fx = Double(x % sx) / Double(sx)
       let fy = Double(y % sy) / Double(sy)
-      let c = (a + 1) % (size / sx)
-      let d = (b + 1) % (size / sy)
+      let c = (a + 1) & (size / sx - 1)
+      let d = (b + 1) & (size / sy - 1)
       return (sample(a, b) * (1 - fx) + sample(c, b) * fx) * (1 - fy)
         + (sample(a, d) * (1 - fx) + sample(c, d) * fx) * fy
     }
@@ -83,20 +92,22 @@ enum Fiber {
     if material == .cotton || material == .book {
       let cotton = material == .cotton
       threads = .init(repeating: 0, count: size * size)
-      let count = cotton ? 28_000 : 12_000
+      // Two samples per pixel on each curve retain fine threads at oblique angles.
+      let count = size * size / (cotton ? 8 : 18)
       for _ in 0..<count {
         let startX = (random() + 0.5) * Double(size)
         let startY = (random() + 0.5) * Double(size)
         let angle = random() * (cotton ? .pi : 0.52)
         let dx = cos(angle), dy = sin(angle)
-        let length = cotton ? 4 + Int((random() + 0.5) * 9) : 9 + Int((random() + 0.5) * 17)
-        let curve = random() * (cotton ? 3.2 : 1.8)
-        let strength = random() * (cotton ? 0.86 : 0.58)
-        for i in 1..<length {
-          let t = Double(i) / Double(length)
+        let length = cotton ? 3.5 + (random() + 0.5) * 6.5 : 7 + (random() + 0.5) * 13
+        let steps = Int(ceil(2 * length))
+        let curve = random() * (cotton ? 2.8 : 1.6)
+        let strength = random() * (cotton ? 0.86 : 0.61) * length / Double(steps)
+        for i in 1..<steps {
+          let t = Double(i) / Double(steps)
           let taper = 4 * t * (1 - t)
-          let px = startX + dx * Double(i) - dy * curve * taper
-          let py = startY + dy * Double(i) + dx * curve * taper
+          let px = startX + dx * length * t - dy * curve * taper
+          let py = startY + dy * length * t + dx * curve * taper
           let x = Int(floor(px)), y = Int(floor(py))
           let u = px - Double(x), v = py - Double(y)
           let a = strength * taper
@@ -133,10 +144,10 @@ enum Fiber {
         let relief: Double
         switch material {
         case .cotton:
-          let tufts = field(x + 13, y + 23, 4, 4) * 0.39 + 0.22 * mass
+          let tufts = field(x + 13, y + 23, 4, 4) * 0.35 + 0.19 * mass
           let nap = threads[index(x, y)]
           let shoulder = threads[index(x - 1, y)] + threads[index(x, y - 1)]
-          relief = tufts + 0.31 * pulp + 0.14 * speck + 0.86 * nap + 0.13 * shoulder
+          relief = tufts + 0.36 * pulp + 0.16 * speck + 0.86 * nap + 0.13 * shoulder
         case .linen:
           // Alternate the over/under threads and vary the spacing along the weave.
           let warp = Double(x) * step * 44 + 1.8 * field(x, y, 8, 32)
@@ -150,9 +161,9 @@ enum Fiber {
           let press = grid(u + 0.75, v + 0.75) - grid(u, v)
           relief = 0.28 * press + 0.24 * speck + 0.28 * pulp + 0.17 * mass + 0.13 * fiber
         case .book:
-          let press = 0.37 * field(x + 11, y + 37, 4, 2) + 0.23 * fiber
-          let body = 0.34 * field(x + 19, y + 5, 8, 4) + 0.21 * mass
-          relief = press + body + 0.23 * speck + 0.30 * pulp + threads[index(x, y)]
+          let press = 0.39 * field(x + 11, y + 37, 4, 2) + 0.20 * fiber
+          let body = 0.29 * field(x + 19, y + 5, 8, 4) + 0.18 * mass
+          relief = press + body + 0.23 * speck + 0.34 * pulp + threads[index(x, y)]
         case .watercolor:
           // Low-angle light catches the raised edges of cold-pressed paper.
           let slope = surface(x - 1, y - 1) - surface(x + 1, y + 1)
@@ -162,10 +173,10 @@ enum Fiber {
         result.append(UInt8(min(1, max(0, v)) * 255))
       }
     }
-    return tile(result)
+    return tile(result, size: size)
   }
 
-  private static func tile(_ result: [UInt8]) -> CGImage {
+  private static func tile(_ result: [UInt8], size: Int) -> CGImage {
     let source = CGDataProvider(data: Data(result) as CFData)!
     return CGImage(
       width: size, height: size, bitsPerComponent: 8, bitsPerPixel: 8, bytesPerRow: size,

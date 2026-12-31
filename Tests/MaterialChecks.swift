@@ -36,7 +36,7 @@ import QuartzCore
     let tile = columns.sublayers!.first!
     layer.update(scale: 0.5, texture: 0)
     precondition(tile.contents == nil && tile.opacity == 0)
-    precondition(columns.instanceCount == 6 && rows.instanceCount == 4)
+    precondition(columns.instanceCount == 3 && rows.instanceCount == 2)
 
     var textures = Set<Data>()
     for material in PaperMaterial.allCases {
@@ -51,7 +51,8 @@ import QuartzCore
       }
 
       let image = Fiber.image(for: material)
-      precondition(image.width == Fiber.size && image.height == Fiber.size)
+      let side = material == .cotton || material == .book ? 1024 : 512
+      precondition(image.width == side && image.height == side)
       precondition(image.bitsPerPixel == 8 && image === Fiber.image(for: material))
       let bytes = image.dataProvider!.data! as Data
       precondition(textures.insert(bytes).inserted)
@@ -61,6 +62,9 @@ import QuartzCore
       precondition((132...142).contains(mean) && (35...55).contains(sqrt(variance)))
       layer.update(scale: 0.5, texture: settings.textureOpacity, material: material)
       precondition((tile.contents as AnyObject?) === image && tile.opacity == Float(settings.textureOpacity))
+      precondition(tile.bounds.width == CGFloat(side) / 2)
+      precondition(columns.instanceCount == (side == 1024 ? 3 : 6))
+      precondition(rows.instanceCount == (side == 1024 ? 2 : 4))
       let soft = Fiber.softenedImage(for: material)
       precondition((soft != nil) == (material == .cotton || material == .book))
       if let soft {
@@ -79,6 +83,7 @@ import QuartzCore
         precondition(abs(top + Double(tile.opacity) * (1 - top) - opacity) < 1e-7)
         if let soft, step > 65 {
           precondition(top > 0 && (overlay?.contents as AnyObject?) === soft)
+          precondition(overlay?.frame == tile.frame && soft.width == side && soft.height == side)
           if step == 100 { precondition(tile.opacity == 0) }
         } else {
           precondition(top == 0 && tile.opacity == Float(opacity))
@@ -91,7 +96,7 @@ import QuartzCore
     settings.chooseMaterial(.cotton)
     precondition(settings.grain == 0.5 && settings.paperMaterial == .cotton)
     layer.update(scale: 1, texture: 0, material: .cotton)
-    precondition(tile.opacity == 0 && columns.instanceCount == 3 && rows.instanceCount == 2)
+    precondition(tile.opacity == 0 && columns.instanceCount == 2 && rows.instanceCount == 1)
     layer.update(scale: 1, texture: settings.textureOpacity, material: .cotton)
     precondition((tile.contents as AnyObject?) === Fiber.image)
     print("OK · old settings · \(textures.count) distinct materials · zero intensity · cached tiles")
