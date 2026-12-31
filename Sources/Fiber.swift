@@ -20,6 +20,41 @@ enum Fiber {
     }
   }
 
+  private static let softCotton = soften(image, diffusion: 0.43, compression: 0.16)
+  private static let softBook = soften(book, diffusion: 0.25, compression: 0.34)
+
+  static func softenedImage(for material: PaperMaterial) -> CGImage? {
+    switch material {
+    case .cotton: softCotton
+    case .book: softBook
+    default: nil
+    }
+  }
+
+  // Diffuse isolated flecks without losing the larger fibres. The filter wraps at the seams.
+  private static func soften(_ image: CGImage, diffusion: Double, compression: Double) -> CGImage {
+    let source = [UInt8](image.dataProvider!.data! as Data)
+    func value(_ x: Int, _ y: Int) -> Int {
+      Int(source[(y & (size - 1)) * size + (x & (size - 1))])
+    }
+    var result = [UInt8]()
+    result.reserveCapacity(source.count)
+    for y in 0..<size {
+      for x in 0..<size {
+        let v = value(x, y)
+        let cross = value(x - 1, y) + value(x + 1, y) + value(x, y - 1) + value(x, y + 1)
+        let top = value(x - 1, y - 1) + value(x + 1, y - 1)
+        let bottom = value(x - 1, y + 1) + value(x + 1, y + 1)
+        let average = Double(4 * v + 2 * cross + top + bottom) / 16
+        let delta = Double(v) + diffusion * (average - Double(v)) - 137
+        let scaled = delta / 118
+        let soft = 137 + delta / (1 + compression * scaled * scaled)
+        result.append(UInt8(clamping: Int(soft.rounded())))
+      }
+    }
+    return tile(result)
+  }
+
   private static func make(_ material: PaperMaterial) -> CGImage {
     var seed: UInt64 = 5_126_534
     func random() -> Double {
@@ -107,6 +142,10 @@ enum Fiber {
         result.append(UInt8(min(1, max(0, v)) * 255))
       }
     }
+    return tile(result)
+  }
+
+  private static func tile(_ result: [UInt8]) -> CGImage {
     let source = CGDataProvider(data: Data(result) as CFData)!
     return CGImage(
       width: size, height: size, bitsPerComponent: 8, bitsPerPixel: 8, bytesPerRow: size,

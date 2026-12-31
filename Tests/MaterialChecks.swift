@@ -61,10 +61,28 @@ import QuartzCore
       precondition((132...142).contains(mean) && (35...55).contains(sqrt(variance)))
       layer.update(scale: 0.5, texture: settings.textureOpacity, material: material)
       precondition((tile.contents as AnyObject?) === image && tile.opacity == Float(settings.textureOpacity))
-      for step in 0...100 {
-        let opacity = Double(step) * 0.00195
+      let soft = Fiber.softenedImage(for: material)
+      precondition((soft != nil) == (material == .cotton || material == .book))
+      if let soft {
+        let smooth = soft.dataProvider!.data! as Data
+        let average = Double(smooth.reduce(0) { $0 + Int($1) }) / Double(smooth.count)
+        let reduced = smooth.reduce(0.0) { $0 + pow(Double($1) - average, 2) } / Double(smooth.count)
+        precondition(abs(average - mean) < 1 && reduced < variance && reduced > variance * 0.45)
+        print(material.rawValue, "grain contrast at maximum", sqrt(variance), "→", sqrt(reduced))
+      }
+      for step in Array(0...100) + [95, 80, 65, 0, 100] {
+        let opacity = Settings.textureOpacity(at: Double(step) / 100)
         layer.update(scale: 0.5, texture: opacity, material: material)
-        precondition((tile.contents as AnyObject?) === image && tile.opacity == Float(opacity))
+        let overlay = columns.sublayers?.dropFirst().first
+        let top = overlay?.isHidden == false ? Double(overlay!.opacity) : 0
+        precondition((tile.contents as AnyObject?) === image)
+        precondition(abs(top + Double(tile.opacity) * (1 - top) - opacity) < 1e-7)
+        if let soft, step > 65 {
+          precondition(top > 0 && (overlay?.contents as AnyObject?) === soft)
+          if step == 100 { precondition(tile.opacity == 0) }
+        } else {
+          precondition(top == 0 && tile.opacity == Float(opacity))
+        }
       }
     }
 

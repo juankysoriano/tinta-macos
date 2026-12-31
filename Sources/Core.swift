@@ -71,7 +71,8 @@ struct Settings: Codable, Equatable {
     value + amount * (0.028 - 0.116 * value - 0.132 * value * value * value)
   }
   var luminance: Double { (1 - dim * 0.88) * (1 - matte * 0.22) }
-  var textureOpacity: Double { 0.195 * grain * (0.72 + 0.28 * grain) }
+  static func textureOpacity(at grain: Double) -> Double { 0.195 * grain * (0.72 + 0.28 * grain) }
+  var textureOpacity: Double { Self.textureOpacity(at: grain) }
   var english: Bool {
     language == "en"
       || (language == nil && Locale.preferredLanguages.first?.hasPrefix("es") != true)

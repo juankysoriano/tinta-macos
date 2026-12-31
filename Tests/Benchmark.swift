@@ -21,10 +21,10 @@ import AppKit
     for i in 1...120 { draw(Double(i) / 120) }
     print("120 CPU redraws, ms", 1000 * (CFAbsoluteTimeGetCurrent() - t))
     let layer = TextureLayer(bounds: area)
-    layer.update(scale: 1, texture: 1)
+    layer.update(scale: 1, texture: Settings.textureOpacity(at: 1))
     let start = CFAbsoluteTimeGetCurrent()
     for i in 1...120 {
-      layer.update(scale: 1, texture: 0.195 * Double(i) / 120)
+      layer.update(scale: 1, texture: Settings.textureOpacity(at: Double(i) / 120))
       CATransaction.flush()
     }
     print("120 layer property updates (CPU only), ms", 1000 * (CFAbsoluteTimeGetCurrent() - start))
