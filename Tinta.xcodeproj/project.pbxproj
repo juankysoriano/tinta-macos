@@ -1,0 +1,373 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0900F68126DBB64C2A29F1A8 /* Fiber.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA3C22F92C26DCB0B6A1F50F /* Fiber.swift */; };
+		15CA5624D85E3506D63259F3 /* Studio.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE1D9D57FA2CC254C4076361 /* Studio.swift */; };
+		195A1819F21A8AE163CB3E6E /* Lago.png in Resources */ = {isa = PBXBuildFile; fileRef = E63BF1063A21766934FC9832 /* Lago.png */; };
+		39996BAFF1AA13370E221D11 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5EF1D63978F6F2221DEF46CF /* Assets.xcassets */; };
+		39E2BBACC8DA272A8EA3C356 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 1592823FF87F173EC27EA72B /* Localizable.strings */; };
+		4B20D3EB175134E9DA01F072 /* Details.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34D95E2FF21824003C8F35C5 /* Details.swift */; };
+		5B0AA30A939B235532237DE3 /* TextureLayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD38225BC0984330CAB757ED /* TextureLayer.swift */; };
+		5DCD0C904BBAAD4A0ED9FFCC /* Tinta.swift in Sources */ = {isa = PBXBuildFile; fileRef = 523BD03C3F3E4D38503B13F8 /* Tinta.swift */; };
+		634CB5DD8A22466CB4618A42 /* Core.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60623C840AAD00F74E207976 /* Core.swift */; };
+		8476A06F60E386F8C5E4C9D2 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A8EB041CD685EF469BE9E7BB /* Cocoa.framework */; };
+		8E99F520F676C212C9CBDB95 /* MacControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C4D1A5AE517C1B1BD6719F0 /* MacControl.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		1588706DE32A22C278AC816D /* es */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/Localizable.strings; sourceTree = "<group>"; };
+		2D396BF9C9B71957B3A8DBB7 /* Tinta.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Tinta.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		34D95E2FF21824003C8F35C5 /* Details.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Details.swift; path = Sources/Details.swift; sourceTree = "<group>"; };
+		3C4D1A5AE517C1B1BD6719F0 /* MacControl.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = MacControl.swift; path = Sources/MacControl.swift; sourceTree = "<group>"; };
+		523BD03C3F3E4D38503B13F8 /* Tinta.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Tinta.swift; path = Sources/Tinta.swift; sourceTree = "<group>"; };
+		5EF1D63978F6F2221DEF46CF /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		60623C840AAD00F74E207976 /* Core.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Core.swift; path = Sources/Core.swift; sourceTree = "<group>"; };
+		A8EB041CD685EF469BE9E7BB /* Cocoa.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Cocoa.framework; path = System/Library/Frameworks/Cocoa.framework; sourceTree = SDKROOT; };
+		AD38225BC0984330CAB757ED /* TextureLayer.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = TextureLayer.swift; path = Sources/TextureLayer.swift; sourceTree = "<group>"; };
+		BE1D9D57FA2CC254C4076361 /* Studio.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Studio.swift; path = Sources/Studio.swift; sourceTree = "<group>"; };
+		E63BF1063A21766934FC9832 /* Lago.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = Lago.png; path = Resources/Lago.png; sourceTree = "<group>"; };
+		EE50AC3A0D71493CBBE522E2 /* en */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		FA3C22F92C26DCB0B6A1F50F /* Fiber.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Fiber.swift; path = Sources/Fiber.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		7728416F05012BB26EB4D92D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8476A06F60E386F8C5E4C9D2 /* Cocoa.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		6F97E7E458FF2D0904FE4967 /* OS X */ = {
+			isa = PBXGroup;
+			children = (
+				A8EB041CD685EF469BE9E7BB /* Cocoa.framework */,
+			);
+			name = "OS X";
+			sourceTree = "<group>";
+		};
+		B6A0ECE6FB824B29F4D725AC /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				6F97E7E458FF2D0904FE4967 /* OS X */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		D88FD8B2132E711B63151B20 = {
+			isa = PBXGroup;
+			children = (
+				ECB7A48B4F4E6B517F9A9761 /* Products */,
+				B6A0ECE6FB824B29F4D725AC /* Frameworks */,
+				60623C840AAD00F74E207976 /* Core.swift */,
+				34D95E2FF21824003C8F35C5 /* Details.swift */,
+				FA3C22F92C26DCB0B6A1F50F /* Fiber.swift */,
+				3C4D1A5AE517C1B1BD6719F0 /* MacControl.swift */,
+				BE1D9D57FA2CC254C4076361 /* Studio.swift */,
+				AD38225BC0984330CAB757ED /* TextureLayer.swift */,
+				523BD03C3F3E4D38503B13F8 /* Tinta.swift */,
+				5EF1D63978F6F2221DEF46CF /* Assets.xcassets */,
+				E63BF1063A21766934FC9832 /* Lago.png */,
+				1592823FF87F173EC27EA72B /* Localizable.strings */,
+			);
+			sourceTree = "<group>";
+		};
+		ECB7A48B4F4E6B517F9A9761 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				2D396BF9C9B71957B3A8DBB7 /* Tinta.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		76B4F496624169622AAD119B /* Tinta */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = BEDECF8E25EB44331D2667C3 /* Build configuration list for PBXNativeTarget "Tinta" */;
+			buildPhases = (
+				6394B821C40499446861307E /* Sources */,
+				7728416F05012BB26EB4D92D /* Frameworks */,
+				CD86DF9B2C813C0BB416D1E0 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Tinta;
+			productName = Tinta;
+			productReference = 2D396BF9C9B71957B3A8DBB7 /* Tinta.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		6DF96CD0B1D7E815F409C5E5 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = 9E7F9FF163418C9380CC4E09 /* Build configuration list for PBXProject "Tinta" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = es;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				es,
+				Base,
+			);
+			mainGroup = D88FD8B2132E711B63151B20;
+			minimizedProjectReferenceProxies = 0;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = ECB7A48B4F4E6B517F9A9761 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				76B4F496624169622AAD119B /* Tinta */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		CD86DF9B2C813C0BB416D1E0 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				39996BAFF1AA13370E221D11 /* Assets.xcassets in Resources */,
+				195A1819F21A8AE163CB3E6E /* Lago.png in Resources */,
+				39E2BBACC8DA272A8EA3C356 /* Localizable.strings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		6394B821C40499446861307E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				634CB5DD8A22466CB4618A42 /* Core.swift in Sources */,
+				4B20D3EB175134E9DA01F072 /* Details.swift in Sources */,
+				0900F68126DBB64C2A29F1A8 /* Fiber.swift in Sources */,
+				8E99F520F676C212C9CBDB95 /* MacControl.swift in Sources */,
+				15CA5624D85E3506D63259F3 /* Studio.swift in Sources */,
+				5B0AA30A939B235532237DE3 /* TextureLayer.swift in Sources */,
+				5DCD0C904BBAAD4A0ED9FFCC /* Tinta.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXVariantGroup section */
+		1592823FF87F173EC27EA72B /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				EE50AC3A0D71493CBBE522E2 /* en */,
+				1588706DE32A22C278AC816D /* es */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		9A799BAA1472F028100B30A4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Tinta;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.tintaapp.macos;
+				PRODUCT_NAME = Tinta;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		BBABF27C091B31BF2AABEEF9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		C830A796B92C7093CCF086F4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		CCD2DA248016AE4250BBC675 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Tinta;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.tintaapp.macos;
+				PRODUCT_NAME = Tinta;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		9E7F9FF163418C9380CC4E09 /* Build configuration list for PBXProject "Tinta" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BBABF27C091B31BF2AABEEF9 /* Debug */,
+				C830A796B92C7093CCF086F4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		BEDECF8E25EB44331D2667C3 /* Build configuration list for PBXNativeTarget "Tinta" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9A799BAA1472F028100B30A4 /* Release */,
+				CCD2DA248016AE4250BBC675 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 6DF96CD0B1D7E815F409C5E5 /* Project object */;
+}

@@ -1,0 +1,46 @@
+# Tinta for macOS
+
+[Español](README.es.md) · [MIT license](LICENSE)
+
+Tinta gives your Mac a paper-like display across apps. Choose a warm white point, soften bright backgrounds, and add a fine, stationary grain. Press **Control + Option + Command + Esc** anywhere to switch back to your original colors.
+
+![Ink landscape from Tinta’s preview, with a fishing boat on a misty lake](Resources/Lago.png)
+
+## Build and run
+
+Use macOS 14 or later and the full Xcode installation. The app builds with Apple frameworks and local ad hoc signing. No developer account or third-party packages are needed.
+
+Open `Tinta.xcodeproj`, select **Tinta → My Mac**, and press **⌘R**. Alternatively, run these commands from the repository root.
+
+```sh
+./build.sh
+open build/Build/Products/Release/Tinta.app
+```
+
+For regular use, quit the development build and copy the resulting app to Applications. Run only one copy at a time.
+
+## Make it yours
+
+Start with **Reading** for warm grayscale or **Work** to keep color. The first preset you try saves your previous configuration. Choose **Presets → Restore my settings** to return to it.
+
+| Control | Effect |
+| --- | --- |
+| Paper, Sunset, Amber, Ember, Red | Pick a tone. Adjust warmth for each tone in Settings. Red starts at 79%. |
+| Brightness | Dim the image in software while leaving the hardware backlight alone. |
+| Matte | Reduce peak whites and soften shadows. |
+| Texture | Blend in a static cotton grain. Set it to zero for a smooth image. |
+| Schedule | Set separate times and tones for day, evening, and night. Picking a tone manually pauses the schedule. |
+
+Closing the window keeps the filter running. Use the sun in the menu bar to reopen the window or quit. Quitting restores the saved display curves. Settings offers English, Spanish, or the system language.
+
+## Privacy and compatibility
+
+Preferences stay in local macOS defaults. Tinta has no telemetry, server, screen recording, or network requests. Its global shortcut uses the macOS hotkey API.
+
+Tinta uses Core Graphics display tables and a transparent, click-through Core Animation layer. Displays that reject table changes use an approximate overlay. Grayscale relies on private UniversalAccess functions loaded at runtime, which can change between macOS releases. If the switch is unavailable, check **System Settings → Accessibility → Display → Color Filters**. The paper effect is visual and does not change the panel coating or flicker behavior.
+
+## Development
+
+Run `./test-mac.sh` for schedule, preset, palette, display-curve, and localization checks. Add `--benchmark` to compare CPU time for drawing texture frames and updating layer properties. This benchmark excludes final GPU composition.
+
+The five reference tints were sampled from the [Phos web demo](https://phosapp.co/). Tinta is an independent implementation. The lake illustration was generated for this project with OpenAI image generation.
