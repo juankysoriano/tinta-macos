@@ -77,16 +77,35 @@ enum Fiber {
         + (sample(a, d) * (1 - fx) + sample(c, d) * fx) * fy
     }
 
-    // Two scales of the earlier demo grain. Dyadic grid sizes keep the join seamless.
-    func paper(_ x: Int, _ y: Int, scale: Int) -> Double {
-      let speck = field(x, y, scale, scale)
-      let pulp = field(x, y, 2 * scale, 2 * scale)
-      let mass = field(x, y, 8 * scale, 8 * scale)
-      let strand = field(x, y, 16 * scale, 2 * scale)
-      let wisps = field(y, x, 32 * scale, 2 * scale) * 0.085 + field(x, y, 32 * scale, scale) * 0.08
-      let fleck = field(x - scale, y, scale, scale) + field(x + scale, y, scale, scale)
-      let base = speck * 0.42 + pulp * 0.54 + strand * 0.20 + mass * 0.19
-      return min(0.46, max(-0.54, base + wisps + fleck * 0.12))
+    // Tapered threads in a loose cotton mat or aligned with the grain of a book page.
+    // Splat each sample across adjacent pixels to avoid hard ends and staircase edges.
+    var threads = [Double]()
+    if material == .cotton || material == .book {
+      let cotton = material == .cotton
+      threads = .init(repeating: 0, count: size * size)
+      let count = cotton ? 28_000 : 12_000
+      for _ in 0..<count {
+        let startX = (random() + 0.5) * Double(size)
+        let startY = (random() + 0.5) * Double(size)
+        let angle = random() * (cotton ? .pi : 0.52)
+        let dx = cos(angle), dy = sin(angle)
+        let length = cotton ? 4 + Int((random() + 0.5) * 9) : 9 + Int((random() + 0.5) * 17)
+        let curve = random() * (cotton ? 3.2 : 1.8)
+        let strength = random() * (cotton ? 0.86 : 0.58)
+        for i in 1..<length {
+          let t = Double(i) / Double(length)
+          let taper = 4 * t * (1 - t)
+          let px = startX + dx * Double(i) - dy * curve * taper
+          let py = startY + dy * Double(i) + dx * curve * taper
+          let x = Int(floor(px)), y = Int(floor(py))
+          let u = px - Double(x), v = py - Double(y)
+          let a = strength * taper
+          threads[index(x, y)] += a * (1 - u) * (1 - v)
+          threads[index(x + 1, y)] += a * u * (1 - v)
+          threads[index(x, y + 1)] += a * (1 - u) * v
+          threads[index(x + 1, y + 1)] += a * u * v
+        }
+      }
     }
 
     func surface(_ x: Int, _ y: Int) -> Double {
@@ -114,11 +133,10 @@ enum Fiber {
         let relief: Double
         switch material {
         case .cotton:
-          // Short fibres with soft, diffuse highlights.
-          let fluff = 0.47 * field(x + 13, y + 23, 4, 4) + 0.24 * mass
-          let nap = 0.22 * field(y + 51, x, 8, 2) + 0.19 * fiber
-          let near = sample(x - 1, y) + sample(x + 1, y) + sample(x, y - 1) + sample(x, y + 1)
-          relief = fluff + nap + 0.45 * pulp + 0.21 * speck + 0.09 * near
+          let tufts = field(x + 13, y + 23, 4, 4) * 0.39 + 0.22 * mass
+          let nap = threads[index(x, y)]
+          let shoulder = threads[index(x - 1, y)] + threads[index(x, y - 1)]
+          relief = tufts + 0.31 * pulp + 0.14 * speck + 0.86 * nap + 0.13 * shoulder
         case .linen:
           // Alternate the over/under threads and vary the spacing along the weave.
           let warp = Double(x) * step * 44 + 1.8 * field(x, y, 8, 32)
@@ -132,7 +150,9 @@ enum Fiber {
           let press = grid(u + 0.75, v + 0.75) - grid(u, v)
           relief = 0.28 * press + 0.24 * speck + 0.28 * pulp + 0.17 * mass + 0.13 * fiber
         case .book:
-          relief = 1.09 * paper(x, y, scale: 2) + 0.32 * paper(x, y, scale: 1)
+          let press = 0.37 * field(x + 11, y + 37, 4, 2) + 0.23 * fiber
+          let body = 0.34 * field(x + 19, y + 5, 8, 4) + 0.21 * mass
+          relief = press + body + 0.23 * speck + 0.30 * pulp + threads[index(x, y)]
         case .watercolor:
           // Low-angle light catches the raised edges of cold-pressed paper.
           let slope = surface(x - 1, y - 1) - surface(x + 1, y + 1)
