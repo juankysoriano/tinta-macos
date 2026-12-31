@@ -4,7 +4,9 @@
 
 Tinta aplica un efecto de papel a toda la pantalla del Mac. Puedes elegir un tono cálido, suavizar los blancos y dar a la imagen una textura fina. Pulsa **Control + Opción + Comando + Esc** desde cualquier app para volver a los colores originales.
 
-![Ilustración de Tinta con una barca en un lago entre montañas](Resources/Lago.png)
+[![Tinta muestra los tonos Papel, Ocaso, Ámbar, Brasa y Rojo y activa la escala de grises sobre un paisaje de montaña](docs/tinta.webp)](docs/tinta.mp4?raw=true)
+
+[▶ Ver la demo de 12 segundos](docs/tinta.mp4?raw=true) · MP4 · 1600 × 1000
 
 ## Compilar y abrir
 

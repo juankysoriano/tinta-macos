@@ -4,7 +4,9 @@
 
 Tinta gives your Mac a paper-like display across apps. Choose a warm white point, soften bright backgrounds, and add a fine, stationary grain. Press **Control + Option + Command + Esc** anywhere to switch back to your original colors.
 
-![Ink landscape from Tinta’s preview, with a fishing boat on a misty lake](Resources/Lago.png)
+[![Tinta switches from Paper to Sunset, Amber, Ember, Red and grayscale over a mountain landscape](docs/tinta.webp)](docs/tinta.mp4?raw=true)
+
+[▶ Watch the 12-second demo](docs/tinta.mp4?raw=true) · MP4 · 1600 × 1000
 
 ## Build and run
 
