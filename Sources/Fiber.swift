@@ -6,7 +6,7 @@ enum Fiber {
   // Immutable, lazily built tiles shared by the picker and every screen.
   static let image = make(.cotton)
   private static let linen = make(.linen)
-  private static let classic = make(.classic)
+  private static let rice = make(.rice)
   private static let book = make(.book)
   private static let watercolor = make(.watercolor)
 
@@ -14,7 +14,7 @@ enum Fiber {
     switch material {
     case .cotton: image
     case .linen: linen
-    case .classic: classic
+    case .rice: rice
     case .book: book
     case .watercolor: watercolor
     }
@@ -57,8 +57,17 @@ enum Fiber {
     func surface(_ x: Int, _ y: Int) -> Double {
       field(x, y, 4, 4) + field(x + 27, y + 71, 8, 8) * 0.84 + field(x, y, 16, 16) * 0.52
     }
+    // A soft edge and its offset highlight give the rice paper a pressed square grain.
+    func edge(_ angle: Double) -> Double {
+      let a = 0.5 + 0.5 * cos(angle)
+      let b = a * a
+      return b * b * b * b
+    }
+    func grid(_ x: Double, _ y: Double) -> Double {
+      let a = edge(x), b = edge(y)
+      return a + b - a * b
+    }
     let step = 2 * Double.pi / Double(size)
-    let center = material == .classic ? 0.50 : 0.54
     var result = [UInt8]()
     result.reserveCapacity(size * size)
     for y in 0..<size {
@@ -82,11 +91,11 @@ enum Fiber {
           let thread = 0.14 * cos(2 * warp) + 0.13 * cos(2 * weft)
           let crossing = 0.17 * cos(warp) * cos(weft)
           relief = thread + crossing + 0.27 * speck + 0.28 * pulp + 0.19 * fiber
-        case .classic:
-          // Original Tinta grain and cross fibres.
-          let grain = speck * 0.63 + pulp * 0.58
-          let strands = fiber * 0.26 + field(y, x, 8, 2) * 0.12 + mass * 0.24
-          relief = grain + strands
+        case .rice:
+          let u = Double(x) * step * 40 + 0.54 * field(x, y, 16, 32)
+          let v = Double(y) * step * 40 + 0.54 * field(y + 17, x, 16, 32)
+          let press = grid(u + 0.75, v + 0.75) - grid(u, v)
+          relief = 0.28 * press + 0.24 * speck + 0.28 * pulp + 0.17 * mass + 0.13 * fiber
         case .book:
           relief = 1.09 * paper(x, y, scale: 2) + 0.32 * paper(x, y, scale: 1)
         case .watercolor:
@@ -94,7 +103,7 @@ enum Fiber {
           let slope = surface(x - 1, y - 1) - surface(x + 1, y + 1)
           relief = 0.67 * slope + 0.25 * speck + 0.26 * pulp + 0.12 * mass
         }
-        let v = center + relief
+        let v = 0.54 + relief
         result.append(UInt8(min(1, max(0, v)) * 255))
       }
     }

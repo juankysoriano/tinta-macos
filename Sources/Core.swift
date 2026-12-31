@@ -48,7 +48,7 @@ struct Schedule: Codable, Equatable {
 enum PaperMaterial: String, Codable, CaseIterable, Identifiable {
   case cotton = "Algodón"
   case linen = "Lino"
-  case classic = "Clásico"
+  case rice = "Arroz"
   case book = "Libro"
   case watercolor = "Acuarela"
   var id: String { rawValue }
@@ -57,7 +57,7 @@ enum PaperMaterial: String, Codable, CaseIterable, Identifiable {
   init(from decoder: Decoder) throws {
     let name = try decoder.singleValueContainer().decode(String.self)
     switch name {
-    case "Verjurado": self = .classic
+    case "Verjurado", "Clásico": self = .rice
     case "Washi": self = .book
     default: self = PaperMaterial(rawValue: name) ?? .cotton
     }

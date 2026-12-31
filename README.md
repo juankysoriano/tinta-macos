@@ -23,7 +23,7 @@ For regular use, quit the development build and copy the resulting app to Applic
 
 ## Make it yours
 
-Choose a swatch below **Texture** or open **Material** from the sun in the menu bar. **Cotton** has soft fibres, **Linen** a woven pattern, **Classic** the original fine grain, **Book** a coarser pulp and **Watercolor** an embossed surface. The swatches magnify the actual patterns so you can compare them.
+Choose a swatch below **Texture** or open **Material** from the sun in the menu bar. **Cotton** has soft fibres, **Linen** a woven pattern, **Rice Paper** a pattern of small pressed squares, **Book** a coarser pulp and **Watercolor** an embossed surface. The swatches magnify the actual patterns so you can compare them.
 
 Start with **Reading** for warm grayscale or **Work** to keep color. The first preset you try saves your previous configuration. Choose **Presets → Restore my settings** to return to it.
 

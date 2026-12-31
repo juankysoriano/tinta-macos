@@ -17,7 +17,7 @@ import QuartzCore
     precondition(settings == original && settings.paperMaterial == .cotton)
 
     let previous: [(String, PaperMaterial)] = [
-      ("Verjurado", .classic), ("Washi", .book), ("Unknown", .cotton),
+      ("Verjurado", .rice), ("Clásico", .rice), ("Washi", .book), ("Unknown", .cotton),
     ]
     for (name, replacement) in previous {
       var draft = legacy
@@ -58,12 +58,7 @@ import QuartzCore
       // Comparable average luminance and contrast keep changes in texture subtle.
       let mean = Double(bytes.reduce(0) { $0 + Int($1) }) / Double(bytes.count)
       let variance = bytes.reduce(0.0) { $0 + pow(Double($1) - mean, 2) } / Double(bytes.count)
-      if material == .classic {
-        // Preserve the darker, more pronounced grain of the first release.
-        precondition((126...128).contains(mean) && (58...60).contains(sqrt(variance)))
-      } else {
-        precondition((132...142).contains(mean) && (35...55).contains(sqrt(variance)))
-      }
+      precondition((132...142).contains(mean) && (35...55).contains(sqrt(variance)))
       layer.update(scale: 0.5, texture: settings.textureOpacity, material: material)
       precondition((tile.contents as AnyObject?) === image && tile.opacity == Float(settings.textureOpacity))
       for step in 0...100 {

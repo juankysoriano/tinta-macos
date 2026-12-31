@@ -23,7 +23,7 @@ Para usar Tinta a diario, cierra la copia de desarrollo y arrastra la app compil
 
 ## Ajustar la pantalla
 
-Elige una muestra debajo de **Textura** o abre **Material** desde el sol de la barra de menús. **Algodón** tiene fibras suaves, **Lino** una trama tejida, **Clásico** el grano fino original, **Libro** una pulpa más gruesa y **Acuarela** un relieve irregular. Las muestras amplían las tramas reales para que puedas compararlas.
+Elige una muestra debajo de **Textura** o abre **Material** desde el sol de la barra de menús. **Algodón** tiene fibras suaves, **Lino** una trama tejida, **Arroz** una trama de pequeños cuadrados en relieve, **Libro** una pulpa más gruesa y **Acuarela** un relieve irregular. Las muestras amplían las tramas reales para que puedas compararlas.
 
 Prueba **Lectura** para leer en escala de grises cálida o **Trabajo** para conservar el color. La primera vez que eliges un perfil se guarda tu configuración anterior. Para recuperarla, elige **Perfiles → Volver a mis ajustes**.
 
